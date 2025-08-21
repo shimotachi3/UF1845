@@ -1,0 +1,55 @@
+body { margin:3rem; font-family:'Segoe UI',sans-serif; background:#f4ede4; color:#2f2f2f; padding:1rem;}
+h1,h2,h3{color:#3a2e2a;}
+a{color:#8b5e3c;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #716c50;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  margin: 0;
+  border-radius: 0;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.navbar a {
+  color: white;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: #e0e0c1;
+}
+.navbar-links {
+  display: flex;
+  gap: 1.5rem;
+}
+form{max-width:700px;margin:0 auto;background:#fffaf5;padding:2rem;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+form label{display:block;margin-top:1rem;font-weight:500;}
+form input[type="text"],form input[type="number"],form textarea{width:100%;padding:0.6rem;border-radius:6px;border:1px solid #ccc;margin-top:0.3rem;box-sizing:border-box;}
+form textarea{resize:vertical;}
+form button{margin-top:2rem;background:#8b5e3c;color:white;border:none;padding:0.75rem 1.5rem;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+form button:hover{background:#6e4831;}
+.grid{display:grid;grid-template-columns:repeat(1,1fr);gap:1.5rem;padding:0 1rem;}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);}}
+.card{background:#fffefc;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.06);overflow:hidden;position:relative;transition:transform 0.2s ease;}
+.card:hover{transform:translateY(-5px);}
+.card img{width:100%;height:180px;object-fit:cover;border-bottom:1px solid #eee;}
+.card-main{padding:1rem;}
+.card-popup{background:#fff2e0;color:#222;font-size:0.9rem;padding:1rem;display:none;position:absolute;top:0;left:100%;width:250px;z-index:10;box-shadow:0 0 12px rgba(0,0,0,0.1);border-radius:8px;}
+.card:hover .card-popup{display:block;}
+.detail-container{background:#fffefc;padding:2rem;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.detail-photos img{width:100%;border-radius:8px;margin-bottom:1rem;}
+.image-result{display:block;font-size:0.85rem;margin-top:0.3rem;}

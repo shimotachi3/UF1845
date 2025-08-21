@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>Nou Apartament</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <h1>Afegir nou apartament</h1>
+  <form action="/admin/apartment/add-new" method="POST">
+    <label for="title">Títol</label>
+    <input type="text" name="title" required>
+
+    <label for="description">Descripció</label>
+    <textarea name="description" required></textarea>
+
+    <label for="rules">Normes d'ús</label>
+    <textarea name="rules"></textarea>
+
+    <label for="rooms">Habitacions</label>
+    <input type="number" name="rooms" required>
+
+    <label for="beds">Llits</label>
+    <input type="number" name="beds" required>
+
+    <label for="bathrooms">Banys</label>
+    <input type="number" name="bathrooms" required>
+
+    <h3>Fotos</h3>
+    <% for (let i = 0; i < 4; i++) { %>
+      <label>URL foto <%= i+1 %></label>
+      <input type="text" name="photoUrls" class="photo-url">
+      <button type="button" class="check-image">✅ Comprova imatge</button>
+      <small class="image-result"></small>
+
+      <label>Descripció foto <%= i+1 %></label>
+      <input type="text" name="photoDescs">
+
+      <label><input type="radio" name="mainPhoto" value="<%= i %>"> Marcar com a principal</label>
+    <% } %>
+
+    <label for="pricePerNight">Preu per nit</label>
+    <input type="number" name="pricePerNight" required>
+
+    <label for="capacity">Capacitat màxima</label>
+    <input type="number" name="capacity" required>
+
+    <label for="squareMeters">Metres quadrats</label>
+    <input type="number" name="squareMeters" required>
+
+    <h3>Serveis</h3>
+    <label><input type="checkbox" name="airConditioning"> Aire condicionat</label>
+    <label><input type="checkbox" name="heating"> Calefacció</label>
+    <label><input type="checkbox" name="accessible"> Accessible</label>
+    <label><input type="checkbox" name="tv"> TV</label>
+    <label><input type="checkbox" name="kitchen"> Cuina</label>
+    <label><input type="checkbox" name="internet"> Internet</label>
+
+    <h3>Ubicació</h3>
+    <label for="province">Província</label>
+    <input type="text" name="province">
+
+    <label for="city">Ciutat</label>
+    <input type="text" name="city">
+
+    <label for="gps">Coordenades GPS</label>
+    <input type="text" name="gps">
+
+    <button type="submit">Guardar apartament</button>
+  </form>
+
+  <script>
+    document.querySelector("form").addEventListener("submit", function (e) {
+      const urls = Array.from(document.querySelectorAll('input[name="photoUrls"]'));
+      const valid = urls.every(input => {
+        const url = input.value.trim();
+        return url === "" || /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)$/i.test(url);
+      });
+      if (!valid) {
+        e.preventDefault();
+        alert("Si poses fotos, assegura't que siguin URL vàlides i d'imatges (.jpg, .png...)");
+      }
+    });
+
+    document.querySelectorAll(".check-image").forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        const input = document.querySelectorAll(".photo-url")[index];
+        const result = document.querySelectorAll(".image-result")[index];
+        const url = input.value.trim();
+
+        if (!url) {
+          result.textContent = "Posa un enllaç primer.";
+          result.style.color = "gray";
+          return;
+        }
+
+        result.textContent = "Comprovant...";
+        result.style.color = "gray";
+
+        const img = new Image();
+        img.onload = () => {
+          result.textContent = "✅ Enllaç vàlid!";
+          result.style.color = "green";
+        };
+        img.onerror = () => {
+          result.textContent = "❌ No s'ha pogut carregar la imatge.";
+          result.style.color = "red";
+        };
+        img.src = url;
+      });
+    });
+  </script>
+</body>
+</html>

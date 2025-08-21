@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>Inici</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <h1>Llistat d'Apartaments</h1>
+
+  <div class="grid">
+    <% apartments.forEach(apartment => { %>
+      <div class="card">
+        <div class="card-main">
+          <% const main = apartment.photos.find(p => p.isMain); %>
+          <% if (main) { %>
+            <img src="<%= main.url %>" alt="foto principal">
+          <% } %>
+          <h3><a href="/apartment/<%= apartment._id %>"><%= apartment.title %></a></h3>
+        </div>
+        <div class="card-popup">
+          <p><strong>Descripció:</strong> <%= apartment.description %></p>
+          <p><strong>Habitacions:</strong> <%= apartment.rooms %>, <strong>Llits:</strong> <%= apartment.beds %>, <strong>Banys:</strong> <%= apartment.bathrooms %></p>
+          <p><strong>Preu:</strong> <%= apartment.pricePerNight %> €/nit</p>
+          <p><strong>Ubicació:</strong> <%= apartment.location.city %> (<%= apartment.location.province %>)</p>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>

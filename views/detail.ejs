@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title><%= apartment.title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="detail-container">
+    <h1><%= apartment.title %></h1>
+    <div class="detail-grid">
+      <div class="detail-photos">
+        <% apartment.photos.forEach(p => { %>
+          <div class="detail-photo">
+            <img src="<%= p.url %>" alt="foto">
+            <p><%= p.description %> <% if (p.isMain) { %><strong>(Principal)</strong><% } %></p>
+          </div>
+        <% }) %>
+      </div>
+      <div class="detail-info">
+        <p><strong>Descripció:</strong> <%= apartment.description %></p>
+        <p><strong>Normes:</strong> <%= apartment.rules %></p>
+        <p><strong>Habitacions:</strong> <%= apartment.rooms %>, <strong>Llits:</strong> <%= apartment.beds %>, <strong>Banys:</strong> <%= apartment.bathrooms %></p>
+        <p><strong>Preu:</strong> <%= apartment.pricePerNight %> €/nit</p>
+        <p><strong>Capacitat:</strong> <%= apartment.capacity %></p>
+        <p><strong>Metres quadrats:</strong> <%= apartment.squareMeters %></p>
+        <h3>Serveis</h3>
+        <ul>
+          <% Object.entries(apartment.services).forEach(([key, value]) => { if (value) { %>
+            <li><%= key %></li>
+          <% } }) %>
+        </ul>
+        <h3>Ubicació</h3>
+        <p><%= apartment.location.city %>, <%= apartment.location.province %></p>
+        <p><%= apartment.location.gps %></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
